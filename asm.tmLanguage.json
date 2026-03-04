@@ -1,0 +1,401 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "x86/x64/ARM Assembly",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#registers"
+    },
+    {
+      "include": "#instructions"
+    },
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#data_labels"
+    },
+    {
+      "include": "#labels"
+    },
+    {
+      "include": "#sections"
+    },
+    {
+      "include": "#memory_operands"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#symbols"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#structure"
+    },
+    {
+      "include": "#macros"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.x86asm",
+          "match": "#.*$"
+        },
+        {
+          "name": "comment.line.semicolon.x86asm",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.block.x86asm",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.define.x86asm",
+          "match": "%define\\b"
+        },
+        {
+          "name": "keyword.control.directive.assign.x86asm",
+          "match": "%assign\\b"
+        },
+        {
+          "name": "keyword.control.directive.equ.x86asm",
+          "match": "\\bequ\\b"
+        },
+        {
+          "name": "keyword.control.directive.nasm.x86asm",
+          "match": "%(if|ifdef|ifndef|else|elif|endif|include|macro|endmacro|rep|endrep|exitrep|rotate|push|pop|local|undef|strlen|substr|arg|stacksize|use16|use32|use64)\\b"
+        },
+        {
+          "name": "keyword.control.directive.data.x86asm",
+          "match": "\\.(byte|2byte|4byte|8byte|word|short|int|long|quad|ascii|asciz|string|string8|string16|string32|string64|zero|fill|skip|space|value|dc\\.?[bwldxsp]|ds\\.?[bwldxsp])\\b"
+        },
+        {
+          "name": "keyword.control.directive.x86asm",
+          "match": "\\.(file|loc|cfi_[a-zA-Z_]+|gcc_except_table|ctors|lcomm|ident|align|balign|p2align|rdata|rodata|comment|tbss|init|fini|note|debug|intel_syntax|att_syntax|code16|code32|code64|altmacro|noaltmacro|macro|endm|rept|endr|irp|irpc|exitm|error|warning|print|if|ifdef|ifndef|else|elseif|endif|incbin|include)\\b"
+        },
+        {
+          "name": "keyword.control.directive.offset.x86asm",
+          "match": "\\bOFFSET\\b"
+        },
+        {
+          "name": "keyword.control.directive.uleb128.x86asm",
+          "match": "\\.(uleb128|sleb128)\\b"
+        },
+        {
+          "name": "keyword.control.directive.def.x86asm",
+          "match": "\\.def\\b"
+        },
+        {
+          "name": "keyword.control.directive.size.x86asm",
+          "match": "\\.(size|dim|tag|set)\\b"
+        },
+        {
+          "name": "keyword.control.directive.scl.x86asm",
+          "match": "\\.scl\\b"
+        },
+        {
+          "name": "keyword.control.directive.type.x86asm",
+          "match": "\\.type\\b"
+        },
+        {
+          "name": "keyword.control.directive.endef.x86asm",
+          "match": "\\.endef\\b"
+        },
+        {
+          "name": "keyword.control.directive.globl.x86asm",
+          "match": "\\.(globl?|global)\\b"
+        },
+        {
+          "name": "keyword.control.directive.weak.x86asm",
+          "match": "\\.(weak|weakref)\\b"
+        },
+        {
+          "name": "keyword.control.directive.visibility.x86asm",
+          "match": "\\.(hidden|protected|internal)\\b"
+        },
+        {
+          "name": "keyword.control.directive.extern.x86asm",
+          "match": "\\b(extern|extrn)\\b"
+        },
+        {
+          "name": "keyword.control.directive.comm.x86asm",
+          "match": "\\.(comm|lcomm)\\b"
+        },
+        {
+          "name": "keyword.control.directive.default.x86asm",
+          "match": "\\bdefault\\b"
+        },
+        {
+          "name": "keyword.control.directive.rel.x86asm",
+          "match": "\\brel\\b"
+        }
+      ]
+    },
+    "data_labels": {
+      "patterns": [
+        {
+          "name": "markup.deleted.data.label.x86asm",
+          "match": "^\\s*([a-zA-Z_][a-zA-Z0-9_]*):(?=\\s*(resb|resw|resd|resq|db|dw|dd|dq|times))"
+        },
+        {
+          "name": "markup.deleted.data.label.x86asm",
+          "match": "\\b(list\\d*\\w*|\\w*Size|\\w*size)\\b"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "name": "entity.name.function.label.x86asm",
+          "match": "^\\s*\\.[a-zA-Z_][a-zA-Z0-9_]*:"
+        },
+        {
+          "name": "entity.name.function.label.x86asm",
+          "match": "^\\s*[a-zA-Z_][a-zA-Z0-9_]*:"
+        },
+        {
+          "name": "entity.name.tag.label.x86asm",
+          "match": "^\\s*L[a-zA-Z0-9_]+:"
+        }
+      ]
+    },
+    "sections": {
+      "patterns": [
+        {
+          "name": "keyword.control.section.x86asm",
+          "match": "\\.(section .(text|data|bss|tbss|tcomm))\\b"
+        },
+        {
+          "name": "keyword.control.section.x86asm",
+          "match": "\\.(text|data|bss|tbss|tcomm|rodata)\\b"
+        }
+      ]
+    },
+    "instructions": {
+      "patterns": [
+        {
+          "name": "keyword.control.instruction.x86asm",
+          "match": "\\b(?i)(mov[bwlq]?|movabs[bwlq]?|movz[bwl][wlq]|movs[bwl][wlq]|push[wlq]?|pop[wlq]?|call[wlq]?|ret[wlq]?|leave[wlq]?|enter[wlq]?|jmp[wlq]?|je|jne|jz|jnz|jbe|jae|ja|jb|jge|jg|jl|jle|jo|jno|js|jns|jc|jnc|jp|jnp|add[bwlq]?|sub[bwlq]?|mul[bwlq]?|div[bwlq]?|imul[bwlq]?|idiv[bwlq]?|and[bwlq]?|or[bwlq]?|xor[bwlq]?|xchg[bwlq]?|lea[wlq]?|cmp[bwlq]?|test[bwlq]?|inc[bwlq]?|dec[bwlq]?|neg[bwlq]?|not[bwlq]?|shl[bwlq]?|shr[bwlq]?|sal[bwlq]?|sar[bwlq]?|rol[bwlq]?|ror[bwlq]?|rcl[bwlq]?|rcr[bwlq]?|bt[bwlq]?|bts[bwlq]?|btr[bwlq]?|btc[bwlq]?|bsf[wlq]?|bsr[wlq]?|movzx|movsx|movsxd|nop|int|syscall|sysret|sysenter|sysexit|hlt|pause|in[bwl]?|out[bwl]?|rdmsr|wrmsr|rdtsc|rdtscp|cpuid|cbw|cwd|cdq|cqo|cwde|cdqe|rep|repe|repz|repne|repnz|loop|loope|loopz|loopne|loopnz|clc|stc|cli|sti|cld|std|cmc|lahf|sahf|pushf[wlq]?|popf[wlq]?|pusha[wl]?|popa[wl]?|seto|setno|setb|setae|sete|setne|setbe|seta|sets|setns|setp|setnp|setl|setge|setle|setg|cmovo|cmovno|cmovb|cmovae|cmove|cmovne|cmovbe|cmova|cmovs|cmovns|cmovp|cmovnp|cmovl|cmovge|cmovle|cmovg|bswap|xadd[bwlq]?|cmpxchg[bwlq]?|cmpxchg8b|cmpxchg16b|lfence|mfence|sfence|prefetch[tw]?[012]?|clflush|fld[1lst]?|fild[wlq]?|fst[ps]?|fist[pls]?|fadd[prs]?|fmul[prs]?|fsub[prs]?|fdiv[prs]?|fchs|fabs|fsqrt|fsin|fcos|fptan|fpatan|f2xm1|fyl2x|fyl2xp1|fcmov[benu]?|fcomi[p]?|fcomip?|fxch|finit|fninit|fldcw|fnstcw|fnstsw|fldenv|fnstenv|fxsave|fxrstor)\\b"
+        },
+        {
+          "name": "keyword.control.instruction.sse.x86asm",
+          "match": "\\b(?i)(movq|movd|movdqa|movdqu|movaps|movups|movapd|movupd|movss|movsd|movhps|movlps|movhpd|movlpd|movntps|movntpd|movntdq|movntq|movnti|movhlps|movlhps|shufps|shufpd|unpckhps|unpcklps|unpckhpd|unpcklpd|xorps|xorpd|andps|andpd|andnps|andnpd|orps|orpd|addps|addpd|addss|addsd|subps|subpd|subss|subsd|mulps|mulpd|mulss|mulsd|divps|divpd|divss|divsd|rcpps|rcpss|rsqrtps|rsqrtss|sqrtps|sqrtpd|sqrtss|sqrtsd|maxps|maxpd|maxss|maxsd|minps|minpd|minss|minsd|cmpps|cmppd|cmpss|cmpsd|comiss|comisd|ucomiss|ucomisd|cvtps2pd|cvtpd2ps|cvtps2dq|cvtpd2dq|cvtdq2ps|cvtdq2pd|cvtss2sd|cvtsd2ss|cvtss2si|cvtsd2si|cvttss2si|cvttsd2si|cvttps2dq|cvttpd2dq|cvtsi2ss|cvtsi2sd|cvtpi2ps|cvtpi2pd|cvtps2pi|cvtpd2pi|cvttps2pi|cvttpd2pi|pand|pandn|por|pxor|paddb|paddw|paddd|paddq|paddsb|paddsw|paddusb|paddusw|psubb|psubw|psubd|psubq|psubsb|psubsw|psubusb|psubusw|pmullw|pmulhw|pmulhuw|pmuludq|pmaddwd|psllw|pslld|psllq|psrlw|psrld|psrlq|psraw|psrad|pshufw|pshufd|pshufhw|pshuflw|pcmpeqb|pcmpeqw|pcmpeqd|pcmpgtb|pcmpgtw|pcmpgtd|pmaxsw|pmaxub|pminsw|pminub|packuswb|packsswb|packssdw|punpckhbw|punpcklbw|punpckhwd|punpcklwd|punpckhdq|punpckldq|punpckhqdq|punpcklqdq|pinsrw|pextrw|pmovmskb|maskmovq|maskmovdqu|movmskps|movmskpd|pslldq|psrldq|pavgb|pavgw|pabsb|pabsw|pabsd|psadbw|ldmxcsr|stmxcsr|emms|lfence|mfence|sfence|clflush|pause)\\b"
+        },
+        {
+          "name": "keyword.control.instruction.avx.x86asm",
+          "match": "\\b(?i)(vzeroupper|vzeroall|vmovdqa|vmovdqu|vmovaps|vmovups|vmovapd|vmovupd|vmovss|vmovsd|vmovq|vmovd|vmovhlps|vmovlhps|vmovhps|vmovlps|vmovhpd|vmovlpd|vmovntps|vmovntpd|vmovntdq|vshufps|vshufpd|vunpckhps|vunpcklps|vunpckhpd|vunpcklpd|vaddps|vaddpd|vaddss|vaddsd|vsubps|vsubpd|vsubss|vsubsd|vmulps|vmulpd|vmulss|vmulsd|vdivps|vdivpd|vdivss|vdivsd|vrcpps|vrcpss|vrsqrtps|vrsqrtss|vsqrtps|vsqrtpd|vsqrtss|vsqrtsd|vmaxps|vmaxpd|vmaxss|vmaxsd|vminps|vminpd|vminss|vminsd|vxorps|vxorpd|vandps|vandpd|vandnps|vandnpd|vorps|vorpd|vcmpps|vcmppd|vcmpss|vcmpsd|vcomiss|vcomisd|vucomiss|vucomisd|vcvtps2pd|vcvtpd2ps|vcvtps2dq|vcvtpd2dq|vcvtdq2ps|vcvtdq2pd|vcvtss2sd|vcvtsd2ss|vcvtss2si|vcvtsd2si|vcvttss2si|vcvttsd2si|vcvttps2dq|vcvttpd2dq|vcvtsi2ss|vcvtsi2sd|vbroadcastss|vbroadcastsd|vbroadcastf128|vinsertf128|vextractf128|vperm2f128|vpermilps|vpermilpd|vblendps|vblendpd|vblendvps|vblendvpd|vmaskmovps|vmaskmovpd|vtestps|vtestpd|vmovmskps|vmovmskpd|vldmxcsr|vstmxcsr|vpand|vpandn|vpor|vpxor|vpaddb|vpaddw|vpaddd|vpaddq|vpaddsb|vpaddsw|vpaddusb|vpaddusw|vpsubb|vpsubw|vpsubd|vpsubq|vpsubsb|vpsubsw|vpsubusb|vpsubusw|vpmullw|vpmulhw|vpmulhuw|vpmuldq|vpmuludq|vpmaddwd|vpsllw|vpslld|vpsllq|vpsrlw|vpsrld|vpsrlq|vpsraw|vpsrad|vpshufd|vpshufhw|vpshuflw|vpcmpeqb|vpcmpeqw|vpcmpeqd|vpcmpeqq|vpcmpgtb|vpcmpgtw|vpcmpgtd|vpcmpgtq|vpmaxsb|vpmaxsw|vpmaxsd|vpmaxub|vpmaxuw|vpmaxud|vpminsb|vpminsw|vpminsд|vpminub|vpminuw|vpminud|vpackuswb|vpacksswb|vpackssdw|vpackusdw|vpunpckhbw|vpunpcklbw|vpunpckhwd|vpunpcklwd|vpunpckhdq|vpunpckldq|vpunpckhqdq|vpunpcklqdq|vpinsrb|vpinsrw|vpinsrd|vpinsrq|vpextrb|vpextrw|vpextrd|vpextrq|vpmovmskb|vpmaskmovd|vpmaskmovq|vpsllvd|vpsllvq|vpsrlvd|vpsrlvq|vpsravd|vpslldq|vpsrldq|vpavgb|vpavgw|vpabsb|vpabsw|vpabsd|vpsadbw|vphaddw|vphaddd|vphsubw|vphsubd|vphaddsw|vphsubsw|vpmaddubsw|vphminposuw|vpsignb|vpsignw|vpsignd|vpalignr|vpblendvb|vpblendw|vpblendvb|vfmadd132ps|vfmadd213ps|vfmadd231ps|vfmadd132pd|vfmadd213pd|vfmadd231pd|vfmadd132ss|vfmadd213ss|vfmadd231ss|vfmadd132sd|vfmadd213sd|vfmadd231sd|vfmsub132ps|vfmsub213ps|vfmsub231ps|vfmsub132pd|vfmsub213pd|vfmsub231pd|vfmsub132ss|vfmsub213ss|vfmsub231ss|vfmsub132sd|vfmsub213sd|vfmsub231sd|vfnmadd132ps|vfnmadd213ps|vfnmadd231ps|vfnmadd132pd|vfnmadd213pd|vfnmadd231pd|vfnmadd132ss|vfnmadd213ss|vfnmadd231ss|vfnmadd132sd|vfnmadd213sd|vfnmadd231sd|vfnmsub132ps|vfnmsub213ps|vfnmsub231ps|vfnmsub132pd|vfnmsub213pd|vfnmsub231pd|vfnmsub132ss|vfnmsub213ss|vfnmsub231ss|vfnmsub132sd|vfnmsub213sd|vfnmsub231sd|vgatherdps|vgatherqps|vgatherdpd|vgatherqpd|vpgatherdd|vpgatherqd|vpgatherdq|vpgatherqq)\\b"
+        }
+      ]
+    },
+    "registers": {
+      "patterns": [
+        {
+          "name": "variable.language.register.simd.x86asm",
+          "match": "%(?i)(xmm(?:[0-9]|1[0-5])|ymm(?:[0-9]|[12][0-9]|3[01])|zmm(?:[0-9]|[12][0-9]|3[01]))\\b"
+        },
+        {
+          "name": "variable.language.register.mask.x86asm",
+          "match": "%(?i)k[0-7]\\b"
+        },
+        {
+          "name": "variable.language.register.tile.x86asm",
+          "match": "%(?i)tmm[0-7]\\b"
+        },
+        {
+          "name": "variable.language.register.x86asm",
+          "match": "%(?i)(rax|rbx|rcx|rdx|rsi|rdi|rbp|rsp|r8|r9|r10|r11|r12|r13|r14|r15|r8[dwb]|r9[dwb]|r1[0-5][dwb]|eax|ebx|ecx|edx|esi|edi|ebp|esp|ax|bx|cx|dx|si|di|bp|sp|al|bl|cl|dl|spl|bpl|sil|dil|ah|bh|ch|dh|eip|rip|eflags|rflags|cr[0-4]|dr[0-7]|tr[3-6]|cs|ds|ss|es|fs|gs|st[0-7]?|mm[0-7])\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.numeric.immediate.hex.x86asm",
+          "match": "\\$0x[0-9A-Fa-f]+"
+        },
+        {
+          "name": "constant.numeric.immediate.decimal.x86asm",
+          "match": "\\$-?[0-9]+"
+        },
+        {
+          "name": "constant.numeric.hex.x86asm",
+          "match": "\\b0x[0-9A-Fa-f]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.x86asm",
+          "match": "\\b-?[0-9]+\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.x86asm",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.x86asm",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.x86asm",
+          "match": "'([^'\\\\]|\\\\.)*'"
+        },
+        {
+          "name": "string.quoted.single.x86asm",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.x86asm",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "memory_operands": {
+      "patterns": [
+        {
+          "name": "support.type.memory.size.x86asm",
+          "match": "\\b(BYTE|WORD|DWORD|QWORD|XMMWORD|YMMWORD|ZMMWORD)\\s+PTR\\b"
+        },
+        {
+          "name": "support.type.memory.size.x86asm",
+          "match": "\\b(TBYTE|TWORD|DQWORD|OWORD|FWORD)\\b"
+        },
+        {
+          "name": "support.type.memory.size.x86asm",
+          "match": "\\b(byte|word|dword|qword|xmmword|ymmword|zmmword|tbyte|tword|dqword|oword|fword)\\b"
+        },
+        {
+          "name": "meta.memory.operand.x86asm",
+          "begin": "(?<=[,\\s])(-?[0-9]+)?\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#registers"
+            },
+            {
+              "name": "keyword.operator.arithmetic.x86asm",
+              "match": ","
+            },
+            {
+              "include": "#constants"
+            }
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arithmetic.x86asm",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.logical.x86asm",
+          "match": "[&|^~]"
+        },
+        {
+          "name": "keyword.operator.comparison.x86asm",
+          "match": "[<>=!]"
+        },
+        {
+          "name": "punctuation.separator.comma.x86asm",
+          "match": ","
+        }
+      ]
+    },
+    "symbols": {
+      "patterns": [
+        {
+          "name": "entity.name.function.x86asm",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*|__[a-zA-Z0-9_]+)\\b"
+        },
+        {
+          "name": "entity.name.label.x86asm",
+          "match": "\\b(L[a-zA-Z0-9_]+|FLAT:[a-zA-Z_][a-zA-Z0-9_]*)\\b"
+        }
+      ]
+    },
+    "structure": {
+      "patterns": [
+        {
+          "name": "entity.name.structure.x86asm",
+          "match": "\\bSTRUC\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\b"
+        },
+        {
+          "name": "variable.parameter.structure_member.x86asm",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s+OFFSET\\s*\\b"
+        },
+        {
+          "name": "constant.numeric.size.x86asm",
+          "match": "\\b([0-9]+)\\s*:\\s*([0-9]+)\\b"
+        }
+      ]
+    },
+    "directive_definitions": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.def.x86asm",
+          "begin": "\\.def\\s+",
+          "end": ";",
+          "patterns": [
+            {
+              "name": "entity.name.function.x86asm",
+              "match": "([a-zA-Z_][a-zA-Z0-9_]*)"
+            },
+            {
+              "name": "keyword.control.directive.scl.x86asm",
+              "match": "\\.scl\\s+([0-9]+)"
+            },
+            {
+              "name": "keyword.control.directive.type.x86asm",
+              "match": "\\.type\\s+([0-9]+)"
+            },
+            {
+              "name": "keyword.control.directive.endef.x86asm",
+              "match": "\\.endef"
+            }
+          ]
+        }
+      ]
+    },
+    "macros": {
+      "patterns": [
+        {
+          "name": "keyword.control.macro.x86asm",
+          "match": "\\b(macro|endm)\\b"
+        },
+        {
+          "name": "entity.name.macro.x86asm",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s+macro\\b"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.x86asm"
+}
